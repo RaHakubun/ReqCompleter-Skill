@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/reqcompleter-output.schema.json",
+  "title": "ReqCompleter Output Contract",
+  "type": "object",
+  "required": [
+    "requirements_list",
+    "model_delta",
+    "quality_report"
+  ],
+  "properties": {
+    "requirements_list": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "model_delta": {
+      "type": "object",
+      "required": [
+        "use_cases",
+        "entities",
+        "relations",
+        "crud_entries"
+      ],
+      "properties": {
+        "use_cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "change_type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "change_type": {
+                "type": "string",
+                "enum": [
+                  "added",
+                  "updated"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "change_type"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "change_type": {
+                "type": "string",
+                "enum": [
+                  "added",
+                  "updated"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from_entity",
+              "to_entity",
+              "relation",
+              "change_type"
+            ],
+            "properties": {
+              "from_entity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to_entity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "change_type": {
+                "type": "string",
+                "enum": [
+                  "added",
+                  "updated"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "crud_entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "use_case",
+              "entity",
+              "operation",
+              "change_type"
+            ],
+            "properties": {
+              "use_case": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "C",
+                  "R",
+                  "U",
+                  "D"
+                ]
+              },
+              "change_type": {
+                "type": "string",
+                "enum": [
+                  "added",
+                  "updated"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "quality_report": {
+      "type": "object",
+      "required": [
+        "iteration_count",
+        "remaining_gaps",
+        "hallucination_removals"
+      ],
+      "properties": {
+        "iteration_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "remaining_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hallucination_removals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "item",
+              "reason"
+            ],
+            "properties": {
+              "item": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

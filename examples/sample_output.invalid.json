@@ -1,0 +1,21 @@
+{
+  "requirements_list": [],
+  "model_delta": {
+    "use_cases": [],
+    "entities": [],
+    "relations": [],
+    "crud_entries": [
+      {
+        "use_case": "Request Refund",
+        "entity": "RefundRequest",
+        "operation": "X",
+        "change_type": "added"
+      }
+    ]
+  },
+  "quality_report": {
+    "iteration_count": 0,
+    "remaining_gaps": "none",
+    "hallucination_removals": []
+  }
+}
